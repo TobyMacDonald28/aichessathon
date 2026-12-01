@@ -1,6 +1,7 @@
 """Checks Accumulator's incremental push/pop against a from-scratch recompute at every ply.
 
-Run directly: `python test_accumulator.py`. Not part of the training pipeline — this exists
+Run directly: `python mlp/test_accumulator.py`. Tests the shipped root agent.py's Accumulator (using
+random weights, so no trained checkpoint is needed). Not part of the training pipeline — this exists
 because an incremental-update bug (a missed en passant capture, a castling rook, a king move
 that should have triggered a refresh) would otherwise just look like a slightly-off evaluation
 forever, not a crash. The accumulator is integer (int16 weight rows summed into an int32
@@ -14,7 +15,10 @@ from pathlib import Path
 import chess
 import numpy as np
 
+# mlp/ for train.py; the repo root ahead of it so `agent` resolves to the shipped root agent.py,
+# not mlp/agent.py (which also needs a git-ignored mlp/weights.npz just to import).
 sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).parent.parent))
 from train import FEATURE_DIM
 
 from agent import ACCUMULATOR_DIM, Accumulator
