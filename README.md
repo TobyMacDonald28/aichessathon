@@ -101,7 +101,7 @@ cd aichessathon
 make setup     # install the platform's exact dependency stack
 make play      # one game vs the greedy baseline at the real 120 s + 0.5 s time control
 make arena     # 20 fast games vs an earlier version of this engine, with a score
-make gate      # ruff, mypy and two games that must finish cleanly (also run in CI)
+make gate      # ruff, mypy and two games that must finish cleanly
 make zip       # build submission.zip with agent.py, weights.npz and book.bin
 ```
 
